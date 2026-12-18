@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TASKFLOW - Your personal productivity and task management workspace.">
+    <meta name="theme-color" content="#0f172a">
+    <title>TASKFLOW | Productivity Workspace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <a class="app-brand" href="#" aria-label="TASKFLOW home">
+                <span class="brand-icon">T</span>
+                <span class="brand-copy">
+                    <span class="app-logo">TASKFLOW</span>
+                    <span class="app-tagline">Your productivity workspace</span>
+                </span>
+            </a>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <span>Stay productive</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <span class="welcome-label">YOUR WORKSPACE</span>
+                    <h1>Manage your day,<br><span>your way.</span></h1>
+                    <p class="welcome-description">
+                        Organize your tasks, set priorities, and make every day count.
+                    </p>
+                </div>
+
+                <div class="date-display">
+                    <span class="date-caption">TODAY</span>
+                    <strong id="current-date">Your daily overview</strong>
+                </div>
+            </section>
+
+            <section class="stats-section" aria-label="Task statistics">
+                <div class="stats-heading">
+                    <div>
+                        <span class="section-eyebrow">OVERVIEW</span>
+                        <h2>Your productivity</h2>
+                    </div>
+                    <span class="live-indicator"><span></span> Live dashboard</span>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card total-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Total tasks</span>
+                            <span class="stat-icon">▦</span>
+                        </div>
+                        <strong id="total-count" class="stat-number">0</strong>
+                        <span class="stat-note">All your tasks</span>
+                    </article>
+
+                    <article class="stat-card active-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Active tasks</span>
+                            <span class="stat-icon">◷</span>
+                        </div>
+                        <strong id="active-count" class="stat-number">0</strong>
+                        <span class="stat-note">Still in progress</span>
+                    </article>
+
+                    <article class="stat-card completed-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Completed</span>
+                            <span class="stat-icon">✓</span>
+                        </div>
+                        <strong id="completed-count" class="stat-number">0</strong>
+                        <span class="stat-note">Successfully finished</span>
+                    </article>
+
+                    <article class="stat-card overdue-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Overdue</span>
+                            <span class="stat-icon">!</span>
+                        </div>
+                        <strong id="overdue-count" class="stat-number">0</strong>
+                        <span class="stat-note">Needs your attention</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="task-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">GET THINGS DONE</span>
+                        <h2>Create a task</h2>
+                    </div>
+                    <span class="section-helper">A little progress every day.</span>
+                </div>
+
+                <form id="task-form" class="task-form">
+                    <div class="form-field task-name-field">
+                        <label for="task-input">Task name</label>
+                        <input
+                            type="text"
+                            id="task-input"
+                            placeholder="What do you need to do?"
+                            maxlength="120"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="task-date">Due date</label>
+                        <input type="date" id="task-date">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority" class="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="add-task-btn" class="add-task-btn">
+                        <span class="button-plus">+</span>
+                        Add task
+                    </button>
+                </form>
+            </section>
+
+            <section class="task-list-section">
+                <div class="task-list-heading">
+                    <div>
+                        <span class="section-eyebrow">YOUR WORK PLAN</span>
+                        <h2>Manage tasks <span id="task-count" class="task-count-badge">0</span></h2>
+                    </div>
+                </div>
+
+                <div class="task-filters" role="group" aria-label="Filter tasks">
+                    <button type="button" class="filter-btn active" data-filter="all">All tasks</button>
+                    <button type="button" class="filter-btn" data-filter="active">Active</button>
+                    <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+                    <button type="button" class="filter-btn" data-filter="today">Today</button>
+                    <button type="button" class="filter-btn" data-filter="upcoming">Upcoming</button>
+                    <button type="button" class="filter-btn" data-filter="overdue">Overdue</button>
+                </div>
+<!-- Progress Tracking Dashboard -->
+<section class="progress-dashboard" aria-label="Task progress overview">
+
+    <div class="progress-header">
+        <div>
+            <h2>Progress Overview</h2>
+            <p>Track your productivity at a glance.</p>
+        </div>
+
+        <div class="progress-percentage" id="completion-percentage">
+            0%
+        </div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div
+            class="progress-bar"
+            id="overall-progress-bar"
+            role="progressbar"
+            aria-label="Overall task completion"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            style="width: 0%;"
+        ></div>
+    </div>
+
+    <p class="progress-description" id="progress-description">
+        Let's get started! Complete your first task.
+    </p>
+
+    <div class="priority-summary">
+        <h3>Priority Breakdown</h3>
+
+        <div class="priority-summary-grid">
+
+            <div class="priority-summary-card high-summary">
+                <span class="priority-dot"></span>
+                <span>High Priority</span>
+                <strong id="high-priority-count">0</strong>
+            </div>
+
+            <div class="priority-summary-card medium-summary">
+                <span class="priority-dot"></span>
+                <span>Medium Priority</span>
+                <strong id="medium-priority-count">0</strong>
+            </div>
+
+            <div class="priority-summary-card low-summary">
+                <span class="priority-dot"></span>
+                <span>Low Priority</span>
+                <strong id="low-priority-count">0</strong>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- Productivity Insights -->
+<section class="analytics-section" aria-label="Productivity insights">
+
+    <div class="analytics-heading">
+        <div>
+            <h2>Productivity Insights</h2>
+            <p>A quick look at your task performance.</p>
+        </div>
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <span class="analytics-label">Completed</span>
+            <strong id="analytics-completed">0</strong>
+            <div class="analytics-track">
+                <div class="analytics-fill completed-fill"
+                     id="analytics-completed-bar"></div>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <span class="analytics-label">Pending</span>
+            <strong id="analytics-pending">0</strong>
+            <div class="analytics-track">
+                <div class="analytics-fill pending-fill"
+                     id="analytics-pending-bar"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="insight-message" id="insight-message">
+        Add your first task to discover your productivity.
+    </div>
+
+</section>
+<!-- End Productivity Insights -->
+<!-- End Progress Tracking Dashboard -->
+
+                <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+                <div id="empty-message" class="empty-message">
+                    <span class="empty-icon">✦</span>
+                    <strong>No tasks yet</strong>
+                    <p>Add your first task and start organizing your day.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Made for better productivity.</p>
+            <p>© <span id="current-year"></span> TASKFLOW</p>
+        </footer>
+    </div>
+
+    <!-- EDIT TASK MODAL -->
+    <div
+        id="edit-modal"
+        class="modal-overlay"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-modal-title"
+    >
+        <div class="modal-card">
+            <div class="modal-heading">
+                <div>
+                    <span class="section-eyebrow">UPDATE YOUR WORK</span>
+                    <h2 id="edit-modal-title">Edit task</h2>
+                    <p>Make changes to your existing task.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-edit-modal"
+                    class="modal-close"
+                    aria-label="Close edit window"
+                >& times;</button>
+            </div>
+
+            <form id="edit-task-form" class="edit-form">
+                <div class="form-field">
+                    <label for="edit-task-input">Task name</label>
+                    <input
+                        type="text"
+                        id="edit-task-input"
+                        maxlength="120"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="edit-task-date">Due date</label>
+                    <input type="date" id="edit-task-date">
+                </div>
+
+                <div class="form-field">
+                    <label for="edit-task-priority">Priority</label>
+                    <select id="edit-task-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-edit" class="cancel-btn">
+                        Cancel
+                    </button>
+                    <button type="submit" class="save-edit-btn">
+                        Save changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
